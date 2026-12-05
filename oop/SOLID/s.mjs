@@ -23,14 +23,14 @@
 //     }
 // }
 // class JsonFormatter {
-//     format(report) {
+//     static format(report) {
 //         return JSON.stringify({ items: report.items, total: report.total() });
 //     }
 // }
 // class ConsolePrinter {
 //     print(text) { console.log(text); }
 // }
-//
+
 // const report = new Report([{ name: "pen", price: 2 }, { name: "book", price: 15 }]);
 // const printer = new ConsolePrinter();
 // printer.print(new TextFormatter().format(report));
