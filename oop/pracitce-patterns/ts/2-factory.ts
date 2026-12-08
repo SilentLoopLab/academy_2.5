@@ -7,30 +7,59 @@ interface Notifier {
     send(text: string): string;
 }
 
-type NotificationType = "email" | "sms" | "push";
+// type NotificationType = "email" | "sms" | "push";
 
+enum NotificationType {
+    EMAIL = 'email',
+    SMS = 'sms',
+    PUSH = 'push'
+}
 class EmailNotification implements Notifier {
-    // TODO: constructor(to), send(text) → "Email to <to>: <text>"
-}
-
-class SmsNotification implements Notifier {
-    // TODO: "SMS to <to>: <text>"
-}
-
-class PushNotification implements Notifier {
-    // TODO: "Push to <to>: <text>"
-}
-
-class NotificationFactory {
-    static create(type: NotificationType, to: string): Notifier {
-        // TODO: return the right object for each type
-        throw new Error("TODO");
+    private to: string;
+    constructor (to: string) {
+        this.to = to
+    }
+    send(message: string) {
+        return `Email to ${this.to}: ${message}`;
     }
 }
 
-const n1 = NotificationFactory.create("email", "ann@mail.com");
-const n2 = NotificationFactory.create("sms", "+37499000000");
-const n3 = NotificationFactory.create("push", "device-42");
+class SmsNotification implements Notifier {
+    private to: string;
+    constructor (to: string) {
+        this.to = to
+    }
+    send(message: string) {
+        return `Sms to ${this.to}: ${message}`;
+    }
+}
+
+class PushNotification implements Notifier {
+    private to: string;
+    constructor (to: string) {
+        this.to = to
+    }
+    send(message: string) {
+        return `Push to ${this.to}: ${message}`;
+    }
+}
+
+const NotificationsHandler = {
+    [NotificationType.EMAIL]: EmailNotification,
+    [NotificationType.SMS]: SmsNotification,
+    [NotificationType.PUSH]: PushNotification,
+}
+class NotificationFactory {
+    static create(type: NotificationType, to: string): Notifier {
+        const newClass = NotificationsHandler[type];
+        if (!newClass) throw new Error();
+        return new newClass(to);
+    }
+}
+
+const n1 = NotificationFactory.create(NotificationType.EMAIL, "ann@mail.com");
+const n2 = NotificationFactory.create(NotificationType.SMS, "+37499000000");
+const n3 = NotificationFactory.create(NotificationType.PUSH, "device-42");
 
 console.log(n1.send("Welcome!"));          // Email to ann@mail.com: Welcome!
 console.log(n2.send("Your code is 1234")); // SMS to +37499000000: Your code is 1234

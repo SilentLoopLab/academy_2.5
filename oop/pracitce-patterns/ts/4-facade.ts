@@ -1,9 +1,4 @@
 export {}; // makes this file a module (its names do not clash with other files)
-
-// Task 4. Facade — smart home
-// Lights, Tv and Sound are given. Do not change them.
-// Write HomeFacade: one simple method instead of three separate calls.
-
 class Lights {
     on(): string { return "lights on"; }
     off(): string { return "lights off"; }
@@ -19,16 +14,20 @@ class Sound {
 }
 
 class HomeFacade {
-    // TODO: private instances of Lights, Tv, Sound
-
+    private tv: Tv;
+    private sound: Sound;
+    private lights: Lights;
+    constructor() {
+        this.tv = new Tv();
+        this.sound = new Sound();
+        this.lights = new Lights();
+    }
     movieNight(): string[] {
-        // TODO: lights off, tv on, volume 20 — return the results as an array
-        throw new Error("TODO");
+        return [this.lights.off(), this.tv.on(), this.sound.setVolume(20)];
     }
 
     goodNight(): string[] {
-        // TODO: tv off, lights off — return the results as an array
-        throw new Error("TODO");
+        return [this.tv.off(), this.lights.on()];
     }
 }
 
