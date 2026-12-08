@@ -22,18 +22,24 @@ class UserApi implements UserService {
 }
 
 class CachedUserApi implements UserService {
-    // TODO: private cache: Map<number, User>
-
-    constructor(private api: UserService) {}
+    private api: UserService;
+    private cache: Map<number, User> = new Map();
+    constructor(api: UserService) {
+        this.api = api;
+    }
 
     getUser(id: number): User {
-        // TODO: return from cache, or call the real api and remember the result
-        throw new Error("TODO");
+        const isExists = this.cache.get(id);
+        if (isExists) {
+            return isExists;
+        }
+        const res = this.api.getUser(id);
+        this.cache.set(id, res);
+        return res;
     }
 
     clear(): void {
-        // TODO
-        throw new Error("TODO");
+        this.cache.clear();
     }
 }
 
@@ -43,10 +49,10 @@ const proxy = new CachedUserApi(api);
 console.log(proxy.getUser(1)); // { id: 1, name: 'User1' }
 console.log(proxy.getUser(1)); // { id: 1, name: 'User1' }
 console.log(proxy.getUser(2)); // { id: 2, name: 'User2' }
-console.log(api.calls);        // 2
+console.log(api.calls); // 2
 
 proxy.clear();
 proxy.getUser(1);
-console.log(api.calls);        // 3
+console.log(api.calls); // 3
 
 console.log(proxy.getUser(2) === proxy.getUser(2)); // true
