@@ -1,47 +1,54 @@
 export {}; // makes this file a module
 
 interface DiscountStrategy {
-  apply(price: number): number;
+    apply(price: number): number;
 }
 
 class NoDiscount implements DiscountStrategy {
-  apply(price: number): number {
-    throw new Error("TODO");
-  }
+    apply(price: number): number {
+        return price;
+    }
 }
 
 class PercentDiscount implements DiscountStrategy {
-  constructor(private percent: number) {}
+    constructor(private percent: number) {
+        this.percent = percent;
+    }
 
-  apply(price: number): number {
-    throw new Error("TODO");
-  }
+    apply(price: number): number {
+        return price - Math.floor((price * this.percent) / 100);
+    }
 }
 
 class FixedDiscount implements DiscountStrategy {
-  constructor(private amount: number) {}
+    constructor(private amount: number) {
+        this.amount = amount;
+    }
 
-  apply(price: number): number {
-    throw new Error("TODO");
-  }
+    apply(price: number): number {
+        return (price - this.amount) < 0 ? 0 : price - this.amount;
+    }
 }
 
 class Cart {
-  private items: number[] = [];
+    private items: number[] = [];
 
-  constructor(private discount: DiscountStrategy = new NoDiscount()) {}
+    constructor(private discount: DiscountStrategy = new NoDiscount()) {
+        this.discount = discount;
+    }
 
-  add(price: number): void {
-    throw new Error("TODO");
-  }
+    add(price: number): void {
+        this.items.push(price);
+    }
 
-  setDiscount(discount: DiscountStrategy): void {
-    throw new Error("TODO");
-  }
+    setDiscount(discount: DiscountStrategy): void {
+        this.discount = discount;
+    }
 
-  total(): number {
-    throw new Error("TODO");
-  }
+    total(): number {
+        const total = this.items.reduce((acc, el) => acc + el, 0);
+        return this.discount.apply(total);
+    }
 }
 
 const cart = new Cart();

@@ -13,10 +13,12 @@ class OldLogger {
 }
 
 class OldLoggerAdapter implements Logger {
-  constructor(private old: OldLogger) {}
+  constructor(private old: OldLogger) {
+    this.old = old;
+  }
 
   log(message: string): void {
-    throw new Error("TODO");
+    this.old.writeLine('INFO', message);
   }
 }
 
