@@ -1,28 +1,28 @@
-// Task 1. Singleton — Logger
-// Only one Logger may exist in the whole app.
-
 class Logger {
-    // TODO: private static field for the single instance
-    // TODO: private field for the log messages
+    static #instance = null;
+    #logs = [];
 
     constructor() {
-        // TODO: throw if an instance already exists
+        if (Logger.#instance) {
+            throw new Error("Use Logger.getInstance()");
+        }
     }
 
     static getInstance() {
-        // TODO: create the instance once, then always return it
+        if (!Logger.#instance) Logger.#instance = new Logger();
+        return Logger.#instance;
     }
 
     log(message) {
-        // TODO
+        this.#logs.push(message);
     }
 
     get count() {
-        // TODO
+        return this.#logs.length;
     }
 
     history() {
-        // TODO: return a copy
+        return this.#logs.slice();
     }
 }
 
