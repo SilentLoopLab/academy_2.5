@@ -2,40 +2,43 @@ export {}; // makes this file a module
 
 // users do not talk to each other directly; everything goes through the room
 interface ChatMediator {
-  join(user: User): void;
-  send(from: User, text: string): void;
+    join(user: User): void;
+    send(from: User, text: string): void;
 }
 
 class User {
-  private inbox: string[] = [];
+    private inbox: string[] = [];
 
-  constructor(public readonly name: string, private room: ChatMediator) {
-    room.join(this);
-  }
+    constructor(
+        public readonly name: string,
+        private room: ChatMediator,
+    ) {
+        room.join(this);
+    }
 
-  send(text: string): void {
-    throw new Error("TODO");
-  }
+    send(text: string): void {
+        throw new Error("TODO");
+    }
 
-  receive(from: string, text: string): void {
-    this.inbox.push(`${from}: ${text}`);
-  }
+    receive(from: string, text: string): void {
+        this.inbox.push(`${from}: ${text}`);
+    }
 
-  get messages(): string[] {
-    return [...this.inbox];
-  }
+    get messages(): string[] {
+        return [...this.inbox];
+    }
 }
 
 class ChatRoom implements ChatMediator {
-  private users: User[] = [];
+    private users: User[] = [];
 
-  join(user: User): void {
-    throw new Error("TODO");
-  }
+    join(user: User): void {
+        throw new Error("TODO");
+    }
 
-  send(from: User, text: string): void {
-    throw new Error("TODO");
-  }
+    send(from: User, text: string): void {
+        throw new Error("TODO");
+    }
 }
 
 const room = new ChatRoom();
@@ -47,5 +50,5 @@ alice.send("hi all");
 bob.send("hi Alice");
 
 console.log(alice.messages); // [ 'Bob: hi Alice' ]
-console.log(bob.messages);   // [ 'Alice: hi all' ]
+console.log(bob.messages); // [ 'Alice: hi all' ]
 console.log(carol.messages); // [ 'Alice: hi all', 'Bob: hi Alice' ]

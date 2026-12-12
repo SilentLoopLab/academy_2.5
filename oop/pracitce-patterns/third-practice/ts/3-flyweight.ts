@@ -1,19 +1,19 @@
-export {}; // makes this file a module
+export {}; // makes this file a module, so names don't clash with other files
 
-// shared, unchanging part (flyweight)
-class TreeType {
-  constructor(public readonly name: string, public readonly color: string) {}
+// flyweight: one shared object per icon name
+class Icon {
+  constructor(public readonly name: string) {}
 
-  draw(x: number, y: number): string {
-    return `${this.color} ${this.name} at (${x}, ${y})`;
+  draw(x: number): string {
+    return `${this.name} at ${x}`;
   }
 }
 
-// factory: gives the same TreeType object for the same name + color
-class TreeTypeFactory {
-  private types = new Map<string, TreeType>();
+// factory: creates an icon only the first time, then returns the same object
+class IconFactory {
+  private icons = new Map<string, Icon>();
 
-  getType(name: string, color: string): TreeType {
+  get(name: string): Icon {
     throw new Error("TODO");
   }
 
@@ -22,53 +22,20 @@ class TreeTypeFactory {
   }
 }
 
-// unique part: only coordinates + a link to the shared type
-class Tree {
-  constructor(private x: number, private y: number, private type: TreeType) {}
+const factory = new IconFactory();
 
-  draw(): string {
-    throw new Error("TODO");
-  }
-}
+const a = factory.get("star");
+const b = factory.get("star");
+const c = factory.get("heart");
 
-class Forest {
-  private trees: Tree[] = [];
-  private factory = new TreeTypeFactory();
+console.log(a === b);       // true
+console.log(a === c);       // false
+console.log(factory.count); // 2
 
-  plant(x: number, y: number, name: string, color: string): void {
-    throw new Error("TODO");
-  }
+// 5 icons on the page, but only 2 objects in memory
+const page = ["star", "heart", "star", "star", "heart"].map((name) => factory.get(name));
+console.log(page.length);   // 5
+console.log(factory.count); // 2
 
-  draw(): string[] {
-    throw new Error("TODO");
-  }
-
-  get treeCount(): number {
-    throw new Error("TODO");
-  }
-
-  get typeCount(): number {
-    throw new Error("TODO");
-  }
-}
-
-const forest = new Forest();
-forest.plant(1, 1, "oak", "green");
-forest.plant(2, 5, "oak", "green");
-forest.plant(4, 2, "pine", "dark");
-forest.plant(7, 3, "oak", "green");
-forest.plant(9, 9, "pine", "dark");
-
-console.log(forest.draw());
-// [
-//   'green oak at (1, 1)',
-//   'green oak at (2, 5)',
-//   'dark pine at (4, 2)',
-//   'green oak at (7, 3)',
-//   'dark pine at (9, 9)'
-// ]
-console.log(forest.treeCount); // 5
-console.log(forest.typeCount); // 2
-
-const factory = new TreeTypeFactory();
-console.log(factory.getType("oak", "green") === factory.getType("oak", "green")); // true
+console.log(page.map((icon, i) => icon.draw(i * 10)).join(", "));
+// star at 0, heart at 10, star at 20, star at 30, heart at 40
